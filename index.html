@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-6f8r9gQnBtLeBZBp2zbRfFRuwAeyUZLOd8K/j582Ri6bE4OrG7yrP62eul/BNW6r' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js; style-src 'unsafe-inline'; img-src data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Personal Vault</title>
+<style>
+:root{--bg:#09080d;--line:#ffffff1a;--ink:#eeebf7;--dim:#9b95ad;--v:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#261b45,var(--bg) 55%) fixed;color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:24px 16px}
+main{max-width:920px;margin:auto}section{max-width:380px;margin:6vh auto;text-align:center;animation:in .4s}#dash{max-width:none;text-align:left;margin:0 auto}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.dial{width:96px;height:96px;margin:0 auto 20px;border-radius:50%;border:2px solid var(--v);background:repeating-conic-gradient(#8b5cf655 0 3deg,transparent 3deg 15deg);box-shadow:0 0 40px #8b5cf655,inset 0 0 0 18px var(--bg);transition:transform .8s}
+.busy .dial{transform:rotate(270deg)}h1{letter-spacing:.18em;font-weight:600;margin:0}p{color:var(--dim)}
+input{width:100%;margin:6px 0;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0006;color:var(--ink);font-size:16px}
+button{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#ffffff0d;color:var(--ink);cursor:pointer}
+button.go{width:100%;background:var(--v);border:0;font-weight:700;margin-top:8px}button:disabled{opacity:.4}button.link{background:none;border:0;color:var(--dim)}
+:focus-visible{outline:2px solid var(--v)}#msg{min-height:24px;color:#c4b5fd;text-align:center}
+#cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{padding:16px;border-radius:18px;border:1px solid var(--line);background:#ffffff09;backdrop-filter:blur(14px)}
+.card h3{margin:0 0 8px;display:flex;gap:10px;align-items:center}.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#8b5cf633;font-size:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row button{font-size:13px;flex:1}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--line:#a78bfa44;--v:#5b21b6;--ink:#f0ebfa;--dim:#a89dc0}
+body{background:repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 6px),radial-gradient(circle at 50% -10%,#2a1054,#08050f 55%) fixed}
+h1{font-family:Georgia,serif;color:#ddd3f5;text-shadow:0 0 18px #8b5cf666}#msg{color:#c4b5fd}
+.card{background:linear-gradient(160deg,#1d1330,#0f0a1c);border:1px solid #7c6a9e;border-top:4px solid #8b5cf6;border-radius:4px}
+button,input{border-radius:4px}button.go{border:1px solid #c4b5fd}
+.ico{background:#5b21b655;border-radius:4px}
+.dial{border:6px double #7c6a9e;background:repeating-conic-gradient(#7c6a9e 0 4deg,#1d1330 4deg 30deg);box-shadow:0 0 40px #8b5cf655,inset 0 0 0 20px #0f0a1c}
+</style><style>
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{50%{box-shadow:0 0 70px #8b5cf6aa,inset 0 0 0 20px #0f0a1c}}
+@keyframes drift{to{transform:translate(12vw,8vh) scale(1.3)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+body::before{content:"";position:fixed;z-index:-1;width:60vmax;height:60vmax;top:-20vmax;left:-15vmax;border-radius:50%;background:radial-gradient(#7c3aed40,transparent 65%);animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+.dial{animation:spin 24s linear infinite,glow 3s ease-in-out infinite}.busy .dial{animation-duration:1s,1s}
+.card{animation:rise .5s backwards;transition:transform .25s,box-shadow .25s}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}.card:nth-child(n+5){animation-delay:.32s}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 10px 30px #7c3aed55}
+button{transition:transform .15s,filter .2s}button:hover{filter:brightness(1.25)}button:active{transform:scale(.95)}
+</style>
+</head><body data-url="YOUR_SUPABASE_URL" data-key="YOUR_SUPABASE_ANON_KEY"><main>
+<section id="login"><div class="dial"></div><h1>PERSONAL VAULT</h1><p>Your digital identity, protected.</p>
+<form id="f"><input id="email" type="email" placeholder="Owner email" autocomplete="username" required>
+<input id="pw" type="password" placeholder="Password (12+ characters for setup)" autocomplete="current-password" required>
+<button type="button" id="eye">Show password</button><button class="go" id="enter">ENTER VAULT</button></form>
+<button class="link" id="forgot">Forgot Password?</button><button class="link" id="setup">First-time setup</button></section>
+<section id="mfa" hidden><h1>2FA code</h1><div id="enroll" hidden><p>Add this vault to your authenticator app: scan the QR or type the key.</p><img id="qr" alt="2FA QR code" width="180" style="background:#fff"><input id="secret" readonly></div><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code"><button class="go" id="verify">Verify</button></section>
+<section id="recover" hidden><h1>Recovery</h1><p>We’ll email a reset link to the owner. You also need your recovery key.</p>
+<input id="remail" type="email" placeholder="Owner email"><button class="go" id="send">Send reset link</button><button class="link back">Back to login</button></section>
+<section id="reset" hidden><h1>New password</h1><input id="rkey" placeholder="Recovery key" autocomplete="off"><input id="rcode" inputmode="numeric" maxlength="6" placeholder="2FA code (from authenticator)"><input id="npw" type="password" placeholder="New password (12+)" autocomplete="new-password"><button class="go" id="save">Reset password</button></section>
+<section id="keyview" hidden><h1>Recovery key</h1><p>Write this down and keep it offline. It is shown only once.</p><input id="shown" readonly><button class="go" id="done">I saved it</button></section>
+<section id="dash" hidden><header><h1>VAULT</h1><button id="lock">Lock</button></header><div id="cards"></div><p><button id="add">Add account</button></p></section>
+<div id="msg" role="status"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script>
+// Public project values only. Never put a service_role key here.
+const {url:URL_,key:ANON}=document.body.dataset;
+const $=id=>document.getElementById(id), say=t=>$('msg').textContent=t;
+if(URL_.startsWith('YOUR'))say('Setup needed: add your Supabase URL and anon key.');
+const sb=supabase.createClient(URL_.startsWith('YOUR')?'https://example.supabase.co':URL_,ANON,{auth:{persistSession:false}});
+const enc=new TextEncoder(), b64=u=>btoa(Array.from(new Uint8Array(u),c=>String.fromCharCode(c)).join('')), un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), rand=n=>crypto.getRandomValues(new Uint8Array(n));
+async function bits(secret,salt){const k=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:600000},k,256))}
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function seal(raw,data){const iv=rand(12);return{iv:b64(iv),c:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(raw),data))}}
+async function open_(raw,o){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},await aes(raw),un(o.c)))}
+const mail=()=>$('email').value.trim().toLowerCase();
+const authHash=async(p,e)=>b64(await bits(p,'auth:'+e)), wrapKey=(p,e)=>bits(p,'wrap:'+e);
+let pending,fid,dek,blob,list,uid,idle,recovering=false;
+const view=id=>{document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);say('')};
+const ok=r=>{if(r.error)throw r.error;return r.data};
+const persist=async()=>{blob.data=await seal(dek,enc.encode(JSON.stringify(list)));ok(await sb.from('vault').upsert({user_id:uid,blob}))};
+const run=fn=>async e=>{e&&e.preventDefault();document.body.classList.add('busy');try{await fn()}catch(x){say(x.message||'Something went wrong.')}document.body.classList.remove('busy')};
+function tick(){const left=Math.ceil(((+localStorage.until||0)-Date.now())/1000);$('enter').disabled=left>0;if(left>0){say(`Vault locked. Try again in ${left}s.`);setTimeout(tick,1000)}else if(localStorage.until){delete localStorage.until;say('')}}
+$('f').onsubmit=run(async()=>{
+ if((+localStorage.until||0)>Date.now())return;
+ const e=mail(),p=$('pw').value,r=await sb.auth.signInWithPassword({email:e,password:await authHash(p,e)});
+ if(r.error){if(!/invalid login/i.test(r.error.message))throw r.error;
+  const n=(+localStorage.fails||0)+1;
+  if(n>=3){delete localStorage.fails;localStorage.until=Date.now()+60000;tick()}else{localStorage.fails=n;say(`Incorrect password. ${3-n} attempt${n<2?'s':''} remaining.`)}return}
+ delete localStorage.fails;localStorage.email=e;uid=r.data.user.id;
+ const wk=await wrapKey(p,e);$('pw').value='';pending=wk;
+ const f=ok(await sb.auth.mfa.listFactors());view('mfa');$('enroll').hidden=!!f.totp.length;
+ if(f.totp.length)fid=f.totp[0].id;
+ else{for(const x of f.all)await sb.auth.mfa.unenroll({factorId:x.id});const n=ok(await sb.auth.mfa.enroll({factorType:'totp'}));fid=n.id;$('qr').src=n.totp.qr_code;$('secret').value=n.totp.secret}
+});
+const verify=async code=>ok(await sb.auth.mfa.challengeAndVerify({factorId:fid,code:code.trim()}));
+$('verify').onclick=run(async()=>{
+ await verify($('code').value);$('code').value=$('secret').value='';$('qr').removeAttribute('src');
+ const wk=pending,row=ok(await sb.from('vault').select('blob').maybeSingle());pending=null;
+ if(row){blob=row.blob;dek=await open_(wk,blob.pw);list=JSON.parse(new TextDecoder().decode(await open_(dek,blob.data)));show()}
+ else{dek=rand(32);const rk=Array.from(rand(24),x=>x.toString(16).padStart(2,'0')).join('');
+  list=['Facebook','Messenger','Instagram','TikTok','Gmail','GitHub','Other Accounts'].map(n=>({n,u:'',p:''}));
+  blob={pw:await seal(wk,dek),rec:await seal(await bits(rk,'recovery'),dek)};await persist();view('keyview');$('shown').value=rk}
+});
+$('setup').onclick=run(async()=>{const e=mail(),p=$('pw').value;if(!e||p.length<12)throw Error('Enter your email and a password of 12+ characters.');ok(await sb.auth.signUp({email:e,password:await authHash(p,e)}));say('Check your email to confirm, then press Enter Vault.')});
+function show(){view('dash');draw();poke()}
+function btn(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=run(()=>fn(b));return b}
+const copy=async i=>{await navigator.clipboard.writeText(i.value);say('Copied. Clipboard clears in 30s if this page stays open.');setTimeout(()=>navigator.clipboard.writeText('').catch(()=>{}),30000)};
+const gen=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*';let o='';while(o.length<20){const x=rand(1)[0];if(x<c.length*4)o+=c[x%c.length]}return o};
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&!$('dash').hidden&&Date.now()-away>60000)lock()});
+function draw(){$('cards').replaceChildren(...list.map(a=>{
+ const c=document.createElement('div');c.className='card';const h=document.createElement('h3'),ic=document.createElement('span');ic.className='ico';
+ ic.textContent={Facebook:'f',Messenger:'💬',Instagram:'📷',TikTok:'♪',Gmail:'✉',GitHub:'🐙'}[a.n]||'🔑';h.append(ic,a.n);
+ const u=document.createElement('input'),p=document.createElement('input');u.placeholder='Username or email';u.value=a.u;p.placeholder='Password';p.type='password';p.value=a.p;u.autocomplete='off';p.autocomplete='new-password';
+ const row=(...x)=>{const d=document.createElement('div');d.className='row';d.append(...x);return d};
+ c.append(h,u,p,row(btn('Show password',b=>{const s=p.type==='password';p.type=s?'text':'password';b.textContent=s?'Hide password':'Show password'}),btn('Copy username',()=>copy(u)),btn('Copy password',()=>copy(p)),btn('Generate',()=>{p.value=gen();p.type='text';say('Change it on the site too, then tap Save.')}),btn('Save',async()=>{a.u=u.value;a.p=p.value;await persist();say(a.n+' saved.')})));return c}))}
+$('add').onclick=run(async()=>{const n=prompt('Account name');if(n){list.push({n,u:'',p:''});await persist();draw()}});
+const lock=async()=>{await sb.auth.signOut();location.replace(location.pathname)};
+$('lock').onclick=lock;
+function poke(){clearTimeout(idle);if(!$('dash').hidden)idle=setTimeout(lock,120000)}
+['pointerdown','keydown'].forEach(x=>addEventListener(x,poke));
+$('eye').onclick=()=>{const s=$('pw').type==='password';$('pw').type=s?'text':'password';$('eye').textContent=s?'Hide password':'Show password'};
+$('done').onclick=()=>{$('shown').value='';show()};
+$('forgot').onclick=()=>{view('recover');$('remail').value=mail()};
+document.querySelector('.back').onclick=()=>view('login');
+$('send').onclick=run(async()=>{ok(await sb.auth.resetPasswordForEmail($('remail').value.trim(),{redirectTo:location.origin+location.pathname}));say('If that account exists, a reset link is on its way.')});
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;view('reset')}});
+$('save').onclick=run(async()=>{
+ if(!recovering)return;const p=$('npw').value;if(p.length<12)throw Error('Use at least 12 characters.');
+ const user=ok(await sb.auth.getUser()).user,e=user.email.toLowerCase();uid=user.id;
+ const f=ok(await sb.auth.mfa.listFactors());if(f.totp.length){fid=f.totp[0].id;await verify($('rcode').value)}
+ blob=ok(await sb.from('vault').select('blob').single()).blob;
+ try{dek=await open_(await bits($('rkey').value.trim(),'recovery'),blob.rec)}catch{throw Error('That recovery key does not match.')}
+ ok(await sb.auth.updateUser({password:await authHash(p,e)}));
+ blob.pw=await seal(await wrapKey(p,e),dek);ok(await sb.from('vault').upsert({user_id:uid,blob}));
+ await sb.auth.signOut();view('login');say('Password reset. Log in with the new one.')});
+$('email').value=localStorage.email||'';tick();
+</script></body></html>
